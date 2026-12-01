@@ -302,7 +302,7 @@ section h2 {
     content: "";
     position: absolute;
     left: 9px;
-    top: 2.35rem;
+    top: 2.1rem;
     bottom: 1.5rem;
     width: 2px;
     background: linear-gradient(to bottom, var(--primary-color), var(--border-color));
@@ -313,13 +313,17 @@ section h2 {
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    padding: 1.75rem 2rem;
+    padding: 1.5rem 2rem;
     box-shadow: var(--box-shadow);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+}
+
+.experience-item.is-collapsed {
+    padding: 1.25rem 2rem;
 }
 
 .experience-item + .experience-item {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
 }
 
 .experience-item:hover {
@@ -331,14 +335,18 @@ section h2 {
     content: "";
     position: absolute;
     left: calc(-2.5rem + 1px);
-    top: 1.85rem;
+    top: 1.6rem;
     width: 16px;
     height: 16px;
     border-radius: 50%;
     background-color: var(--background-color);
     border: 3px solid var(--primary-color);
     z-index: 1;
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.3s ease, top 0.3s ease;
+}
+
+.experience-item.is-collapsed::before {
+    top: 1.35rem;
 }
 
 .experience-item:hover::before {
@@ -355,13 +363,17 @@ section h2 {
     content: "";
     position: absolute;
     left: calc(-2.5rem + 1px);
-    top: 1.85rem;
+    top: 1.6rem;
     width: 16px;
     height: 16px;
     border-radius: 50%;
     border: 2px solid var(--primary-color);
     pointer-events: none;
     animation: timelinePulse 2.4s ease-out infinite;
+}
+
+.experience-item--current.is-collapsed::after {
+    top: 1.35rem;
 }
 
 @keyframes timelinePulse {
@@ -383,7 +395,7 @@ section h2 {
 .experience-item.timeline-reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
 }
 
 .experience-item.timeline-reveal.is-visible:hover {
@@ -391,9 +403,29 @@ section h2 {
 }
 
 .experience-header {
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
+    width: 100%;
+    background: none;
+    border: none;
     border-bottom: 1px solid var(--border-color);
+    padding: 0 0 1rem;
+    margin: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+    transition: padding-bottom 0.3s ease, border-color 0.3s ease;
+}
+
+.experience-header:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.experience-item.is-collapsed .experience-header {
+    padding-bottom: 0;
+    border-bottom-color: transparent;
 }
 
 .experience-header-top {
@@ -410,9 +442,32 @@ section h2 {
     gap: 0.2rem;
 }
 
-.experience-item h3 {
+.experience-header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.experience-chevron {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+    transform: rotate(180deg);
+    transition: transform 0.3s ease, color 0.2s ease;
+}
+
+.experience-item.is-collapsed .experience-chevron {
+    transform: rotate(0deg);
+}
+
+.experience-header:hover .experience-chevron {
+    color: var(--primary-color);
+}
+
+.experience-item h3,
+.experience-role {
     color: var(--primary-text);
     font-size: 1.25rem;
+    font-weight: 700;
     line-height: 1.3;
     margin-bottom: 0;
 }
@@ -445,7 +500,7 @@ section h2 {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
     color: var(--secondary-text);
     font-size: 0.875rem;
     opacity: 0.85;
@@ -454,6 +509,29 @@ section h2 {
 .location i {
     color: var(--primary-color);
     font-size: 0.8rem;
+}
+
+.experience-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+}
+
+.experience-body-inner {
+    overflow: hidden;
+    padding-top: 1.15rem;
+    transition: padding-top 0.3s ease;
+}
+
+.experience-item.is-collapsed .experience-body {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.experience-item.is-collapsed .experience-body-inner {
+    padding-top: 0;
 }
 
 .experience-details {
@@ -836,19 +914,27 @@ section {
         top: 1.9rem;
     }
 
-    .experience-item {
-        padding: 1.25rem 1.25rem;
+    .experience-item,
+    .experience-item.is-collapsed {
+        padding: 1.15rem 1.25rem;
     }
 
     .experience-item::before,
-    .experience-item--current::after {
+    .experience-item.is-collapsed::before,
+    .experience-item--current::after,
+    .experience-item--current.is-collapsed::after {
         left: calc(-2rem + 1px);
-        top: 1.4rem;
+        top: 1.35rem;
     }
 
     .experience-header-top {
         flex-direction: column;
         gap: 0.5rem;
+    }
+
+    .experience-header-meta {
+        width: 100%;
+        justify-content: space-between;
     }
 
     .project-item {
@@ -866,6 +952,12 @@ section {
     .experience-item--current::after {
         animation: none;
         display: none;
+    }
+
+    .experience-body,
+    .experience-body-inner,
+    .experience-chevron {
+        transition: none;
     }
 
     .hero-reveal.hero-hidden,

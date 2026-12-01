@@ -166,6 +166,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Collapsible work experience timeline cards
+    document.querySelectorAll('.experience-item .experience-header').forEach((header) => {
+        header.addEventListener('click', () => {
+            const item = header.closest('.experience-item');
+            if (!item) return;
+            const isCollapsed = item.classList.toggle('is-collapsed');
+            header.setAttribute('aria-expanded', String(!isCollapsed));
+        });
+    });
+
     observeStaggeredReveal('.skill-categories .skill-category', 'skill-reveal');
     observeStaggeredReveal('.experience-timeline .experience-item', 'timeline-reveal');
     observeStaggeredReveal('.project-grid .project-item', 'project-reveal');
