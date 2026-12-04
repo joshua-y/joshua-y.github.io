@@ -68,7 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            const target = document.querySelector(href);
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth'
@@ -77,7 +78,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.querySelectorAll('.nav-links a').forEach(link => {
                     link.classList.remove('active');
                 });
-                this.classList.add('active');
+                const matchingNavLink = document.querySelector(`.nav-links a[href="${href}"]`);
+                if (matchingNavLink) {
+                    matchingNavLink.classList.add('active');
+                }
             }
             closeMobileNav();
         });

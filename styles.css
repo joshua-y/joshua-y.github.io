@@ -71,9 +71,28 @@ body {
 }
 
 .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.logo-prefix {
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+
+.logo:hover {
+    color: var(--secondary-color);
+}
+
+.logo:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
 .nav-links {
