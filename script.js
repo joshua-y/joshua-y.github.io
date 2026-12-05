@@ -64,6 +64,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Sync active nav link and navbar ~/jy/<section> path
+    const logoSubdir = document.querySelector('.logo-subdir');
+    const navLinkEls = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    function setActiveSection(sectionId) {
+        if (!sectionId) return;
+        navLinkEls.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
+        });
+        if (logoSubdir) {
+            logoSubdir.textContent = sectionId === 'home' ? '' : `/${sectionId}`;
+        }
+    }
+
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -74,18 +89,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 target.scrollIntoView({
                     behavior: 'smooth'
                 });
-                // Update active nav link
-                document.querySelectorAll('.nav-links a').forEach(link => {
-                    link.classList.remove('active');
-                });
-                const matchingNavLink = document.querySelector(`.nav-links a[href="${href}"]`);
-                if (matchingNavLink) {
-                    matchingNavLink.classList.add('active');
-                }
+                setActiveSection(href.slice(1));
             }
             closeMobileNav();
         });
     });
+
+    // Scroll-spy to update active nav link and ~/jy/<section> breadcrumb
+    if (sections.length) {
+        const sectionSpy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveSection(entry.target.id);
+                }
+            });
+        }, {
+            rootMargin: '-35% 0px -55% 0px',
+            threshold: 0
+        });
+
+        sections.forEach((section) => sectionSpy.observe(section));
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < 80) {
+                setActiveSection('home');
+            } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                setActiveSection(sections[sections.length - 1].id);
+            }
+        }, { passive: true });
+    }
 
     // Add scroll animations
     const observer = new IntersectionObserver((entries) => {
