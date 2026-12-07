@@ -4,6 +4,9 @@
     --text-color: #1f2937;
     --background-color: #ffffff;
     --card-background: #f3f4f6;
+    --section-alt-bg: #f8fafc;
+    --section-alt-card: #ffffff;
+    --section-glow: rgba(99, 102, 241, 0.06);
     --border-color: #e5e7eb;
     --border-radius: 8px;
     --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
@@ -19,6 +22,9 @@
     --text-color: #f3f4f6;
     --background-color: #1f2937;
     --card-background: #374151;
+    --section-alt-bg: #161e2e;
+    --section-alt-card: #374151;
+    --section-glow: rgba(99, 102, 241, 0.12);
     --border-color: #4b5563;
     --primary-text: #f3f4f6;
     --secondary-text: #d1d5db;
@@ -329,6 +335,29 @@ section h2 {
     letter-spacing: 0.01em;
 }
 
+/* Section Backgrounds */
+.about,
+.experience,
+.projects {
+    border-top: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+}
+
+.about {
+    background-color: var(--background-color);
+    background-image: radial-gradient(ellipse 65% 50% at 15% 15%, var(--section-glow) 0%, transparent 70%);
+}
+
+.experience {
+    background-color: var(--section-alt-bg);
+    background-image: radial-gradient(ellipse 60% 45% at 85% 20%, var(--section-glow) 0%, transparent 70%);
+}
+
+.projects {
+    background-color: var(--background-color);
+    background-image: radial-gradient(ellipse 65% 50% at 50% 90%, var(--section-glow) 0%, transparent 70%);
+}
+
 /* Experience Section - Vertical Timeline */
 .experience-timeline {
     position: relative;
@@ -349,7 +378,7 @@ section h2 {
 
 .experience-item {
     position: relative;
-    background: var(--card-background);
+    background: var(--section-alt-card);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     padding: 1.5rem 2rem;
@@ -378,7 +407,7 @@ section h2 {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background-color: var(--background-color);
+    background-color: var(--section-alt-bg);
     border: 3px solid var(--primary-color);
     z-index: 1;
     transition: transform 0.3s ease, background-color 0.3s ease, top 0.3s ease;
@@ -394,7 +423,7 @@ section h2 {
 
 .experience-item--current::before {
     background-color: var(--primary-color);
-    border: 3px solid var(--background-color);
+    border: 3px solid var(--section-alt-bg);
     box-shadow: 0 0 0 2px var(--primary-color);
 }
 
@@ -524,7 +553,7 @@ section h2 {
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--secondary-text);
-    background-color: var(--background-color);
+    background-color: var(--section-alt-bg);
     border: 1px solid var(--border-color);
     white-space: nowrap;
 }
@@ -872,7 +901,10 @@ section h2 {
 footer {
     padding: 2rem;
     text-align: center;
-    background-color: var(--background-color);
+    background-color: var(--section-alt-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--secondary-text);
+    transition: background-color 0.3s ease;
 }
 
 /* Animations */
