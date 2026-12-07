@@ -97,26 +97,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Scroll-spy to update active nav link and ~/jy/<section> breadcrumb
     if (sections.length) {
-        const sectionSpy = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
+        function updateActiveSectionFromScroll() {
+            const navbarHeight = navbar ? navbar.offsetHeight : 0;
+            const triggerLine = Math.max(navbarHeight + 24, window.innerHeight * 0.35);
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                setActiveSection(sections[sections.length - 1].id);
+                return;
+            }
+
+            let activeId = sections[0].id;
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top <= triggerLine) {
+                    activeId = section.id;
                 }
             });
-        }, {
-            rootMargin: '-35% 0px -55% 0px',
-            threshold: 0
-        });
+            setActiveSection(activeId);
+        }
 
-        sections.forEach((section) => sectionSpy.observe(section));
+        let scrollTicking = false;
+        function scheduleSectionSync() {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            window.requestAnimationFrame(() => {
+                updateActiveSectionFromScroll();
+                scrollTicking = false;
+            });
+        }
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY < 80) {
-                setActiveSection('home');
-            } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-                setActiveSection(sections[sections.length - 1].id);
-            }
-        }, { passive: true });
+        window.addEventListener('scroll', scheduleSectionSync, { passive: true });
+        window.addEventListener('resize', scheduleSectionSync, { passive: true });
+        updateActiveSectionFromScroll();
     }
 
     // Add scroll animations
