@@ -3,12 +3,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.querySelector('.theme-toggle');
     const html = document.documentElement;
 
+    function applyTheme(isDark) {
+        html.setAttribute('data-theme', isDark ? 'dark' : '');
+        if (themeToggle) {
+            themeToggle.innerHTML = isDark
+                ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+                : '<i class="fas fa-moon" aria-hidden="true"></i>';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+    }
+
     // Function to toggle theme
     function toggleTheme() {
-        const isDark = html.getAttribute('data-theme') === 'dark';
-        html.setAttribute('data-theme', isDark ? '' : 'dark');
-        themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        const nextIsDark = html.getAttribute('data-theme') !== 'dark';
+        applyTheme(nextIsDark);
+        localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
     }
 
     // Add click event listener
@@ -17,14 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize theme on load
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (savedTheme) {
-        html.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : '');
-        themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    } else if (prefersDark) {
-        html.setAttribute('data-theme', 'dark');
-        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-    }
+    const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+    applyTheme(initialDark);
 
     // Mobile navigation toggle
     const navbar = document.querySelector('.navbar');
@@ -80,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const href = this.getAttribute('href');
