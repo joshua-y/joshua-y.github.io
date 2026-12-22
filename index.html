@@ -25,8 +25,9 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
         <div class="nav-content">
             <a href="#home" class="logo" aria-label="Joshua Young - Home"><span class="logo-prefix"
                     aria-hidden="true">~/</span>jy<span class="logo-subdir" aria-hidden="true"></span></a>
@@ -37,17 +38,18 @@
                 <li><a href="#projects">Projects</a></li>
             </ul>
             <div class="nav-controls">
-                <div class="theme-toggle">
-                    <i class="fas fa-moon"></i>
-                </div>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
                 <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
                     aria-controls="nav-links">
-                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </nav>
 
+    <main id="main-content">
     <section id="home" class="hero">
         <div class="hero-content">
             <h1 class="hero-heading" aria-label="Hi, I'm Joshua Young"><span class="terminal-prompt"
@@ -59,10 +61,13 @@
             </div>
             <div class="contact-content hero-reveal">
                 <div class="social-links">
-                    <a href="mailto:joshua.y2506@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
-                    <a href="https://github.com/joshua-y" class="social-icon"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/joshua-young22" class="social-icon"><i
-                            class="fab fa-linkedin"></i></a>
+                    <a href="mailto:joshua.y2506@gmail.com" class="social-icon" aria-label="Email Joshua Young"><i
+                            class="fas fa-envelope" aria-hidden="true"></i></a>
+                    <a href="https://github.com/joshua-y" class="social-icon" aria-label="GitHub profile"
+                        target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/joshua-young22" class="social-icon"
+                        aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer"><i
+                            class="fab fa-linkedin" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
@@ -355,6 +360,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer>
         <div class="container">
