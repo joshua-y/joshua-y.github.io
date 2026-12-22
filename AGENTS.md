@@ -5,7 +5,7 @@
 Personal portfolio website for Joshua Young, deployed directly to GitHub Pages (`joshua-y.github.io`) from the `main` branch.
 
 - **Stack:** Vanilla HTML, CSS, and JavaScript — no build step, bundler, framework, or package manager.
-- **External assets:** Font Awesome 6.0.0 loaded via cdnjs in `index.html`.
+- **External assets:** Font Awesome 6.0.0 (via cdnjs) and Google Fonts (`Inter`, `JetBrains Mono`) loaded in `index.html`.
 
 ## Repository Structure
 
